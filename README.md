@@ -1,10 +1,22 @@
 # Gemini Memory Injector
 
+## 效果展示
+
+这是新开的一段 Gemini 对话。注入已选择的长期记忆后，它就会直接带上你想要的记忆和上下文。
+
+![新对话注入长期记忆后的效果](docs/screenshots/memory-injected-new-chat.png)
+
+浏览器扩展安装完成后，可以在 Chrome / Edge 扩展管理页看到 Gemini Memory Injector。
+
+![Chrome 扩展管理页中的 Gemini Memory Injector](docs/screenshots/chrome-extension-installed.png)
+
+在 Gemini 页面中打开扩展弹窗，选择记忆并开启自动注入。
+
+![Gemini 页面中的扩展弹窗](docs/screenshots/gemini-popup-in-page.png)
+
 一个本地 Chrome / Edge 扩展，用来在 Gemini 网页版中保存、概括并注入长期记忆。
 
 记忆内容只保存在浏览器本地 `chrome.storage.local`。扩展本身不包含远程请求代码，概括动作由你主动把整理提示发送到当前 Gemini 页面完成。
-
-![Gemini Memory popup](docs/screenshots/popup.png)
 
 ## 功能
 
