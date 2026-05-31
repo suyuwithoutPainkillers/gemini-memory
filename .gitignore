@@ -1,0 +1,23 @@
+# Build output
+dist/
+Installer/bin/
+Installer/obj/
+
+# Local design exports and generated mockups
+UI/**/*.zip
+UI/**/_extracted/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Debug symbols and local packages
+*.pdb
+*.nupkg
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

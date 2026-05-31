@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Memory Injector",
+  "version": "0.1.2",
+  "description": "在 Gemini 网页版中选择并注入本地保存的长期记忆。",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://gemini.google.com/*", "https://bard.google.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Gemini Memory"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*", "https://bard.google.com/*"],
+      "js": ["shared.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "inject-selected-memory": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+M"
+      },
+      "description": "注入已选择的 Gemini 记忆"
+    }
+  }
+}

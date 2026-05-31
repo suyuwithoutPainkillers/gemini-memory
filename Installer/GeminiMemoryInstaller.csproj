@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>GeminiMemoryInstaller</AssemblyName>
+    <RootNamespace>GeminiMemoryInstaller</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\manifest.json" LogicalName="extension/manifest.json" />
+    <EmbeddedResource Include="..\background.js" LogicalName="extension/background.js" />
+    <EmbeddedResource Include="..\shared.js" LogicalName="extension/shared.js" />
+    <EmbeddedResource Include="..\content.js" LogicalName="extension/content.js" />
+    <EmbeddedResource Include="..\popup.html" LogicalName="extension/popup.html" />
+    <EmbeddedResource Include="..\popup.css" LogicalName="extension/popup.css" />
+    <EmbeddedResource Include="..\popup.js" LogicalName="extension/popup.js" />
+    <EmbeddedResource Include="..\options.html" LogicalName="extension/options.html" />
+    <EmbeddedResource Include="..\options.css" LogicalName="extension/options.css" />
+    <EmbeddedResource Include="..\options.js" LogicalName="extension/options.js" />
+    <EmbeddedResource Include="..\README.md" LogicalName="extension/README.md" />
+  </ItemGroup>
+</Project>

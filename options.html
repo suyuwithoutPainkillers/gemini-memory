@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gemini Memory 设置</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="settings-shell">
+      <header class="workspace-header">
+        <div class="brand">
+          <div class="cat-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="26" r="18" fill="#1A73E8" stroke="white" stroke-width="1.5"/>
+              <path d="M10 16L14 8C14.5 7 16 7 16.5 8L20 14" stroke="#1A73E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M38 16L34 8C33.5 7 32 7 31.5 8L28 14" stroke="#1A73E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18" cy="24" r="2.5" fill="#041E49"/>
+              <circle cx="30" cy="24" r="2.5" fill="#041E49"/>
+              <path d="M24 28L23 29.5C22.5 30.2 21.5 30.2 21 29.5" stroke="#041E49" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M24 28L25 29.5C25.5 30.2 26.5 30.2 27 29.5" stroke="#041E49" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="24" cy="28" r="1" fill="#041E49"/>
+              <path d="M24 12C30 12 36 16 38 22" stroke="#4285F4" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+            </svg>
+          </div>
+          <div>
+            <p>Gemini Memory</p>
+            <h1>记忆管理台</h1>
+          </div>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </header>
+
+      <section class="workspace-grid">
+        <aside class="vault-panel" aria-label="记忆列表">
+          <div class="panel-head">
+            <div>
+              <span>Memory Vault</span>
+              <strong>本地记忆</strong>
+            </div>
+            <button id="newMemory" class="primary-action" type="button">新建</button>
+          </div>
+
+          <nav id="memoryNav" class="memory-nav" aria-label="本地记忆"></nav>
+
+          <div class="backup-bar">
+            <label class="secondary-action file-action">
+              导入备份
+              <input id="importData" type="file" accept="application/json">
+            </label>
+            <button id="exportData" class="secondary-action" type="button">导出备份</button>
+          </div>
+        </aside>
+
+        <section class="editor-panel" aria-label="编辑记忆">
+          <div class="editor-intro">
+            <div>
+              <span>Selected Memory</span>
+              <h2>编辑长期记忆</h2>
+            </div>
+            <p>概括当前页会先让 Gemini 整理，再写入这里。这里保存的是你真正想长期保留的背景，而不是整段聊天垃圾。</p>
+          </div>
+
+          <form id="memoryForm" class="memory-form">
+            <label class="field title-field">
+              <span>名称</span>
+              <input id="memoryTitle" type="text" placeholder="例如：aa">
+            </label>
+
+            <label class="field">
+              <span>核心记忆</span>
+              <textarea id="memoryCore" rows="7" placeholder="每轮都应该知道的稳定事实、人物关系、称呼、语气和长期约定。"></textarea>
+            </label>
+
+            <label class="field">
+              <span>详细记忆</span>
+              <textarea id="memoryFull" rows="12" placeholder="补充更多上下文和细节，例如用户原话、Gemini 回应摘要、人物别名、关键事实和未确定线索。"></textarea>
+            </label>
+          </form>
+
+          <footer class="editor-actions">
+            <p>所有内容只保存在浏览器本地 storage，不会被这个扩展主动上传。</p>
+            <div>
+              <button id="deleteMemory" class="danger-action" type="button">删除</button>
+              <button id="saveMemory" class="save-action" type="button">保存</button>
+            </div>
+          </footer>
+        </section>
+      </section>
+    </main>
+    <script src="shared.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

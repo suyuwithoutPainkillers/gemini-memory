@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gemini Memory</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="hero">
+        <div class="cat-badge" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="26" r="18" fill="#1A73E8" stroke="white" stroke-width="1.5"/>
+            <path d="M10 16L14 8C14.5 7 16 7 16.5 8L20 14" stroke="#1A73E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M38 16L34 8C33.5 7 32 7 31.5 8L28 14" stroke="#1A73E8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18" cy="24" r="2.5" fill="#041E49"/>
+            <circle cx="30" cy="24" r="2.5" fill="#041E49"/>
+            <path d="M24 28L23 29.5C22.5 30.2 21.5 30.2 21 29.5" stroke="#041E49" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M24 28L25 29.5C25.5 30.2 26.5 30.2 27 29.5" stroke="#041E49" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="24" cy="28" r="1" fill="#041E49"/>
+            <path d="M24 12C30 12 36 16 38 22" stroke="#4285F4" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+          </svg>
+        </div>
+        <div class="hero-copy">
+          <p>Gemini Memory</p>
+          <h1>本地记忆助手</h1>
+        </div>
+        <button id="openOptions" class="icon-button" type="button" title="管理记忆" aria-label="管理记忆">⚙</button>
+      </header>
+
+      <section class="capture-card">
+        <p>保存前请先把长对话向上滚动，让历史消息加载完整。</p>
+        <button id="capturePage" class="primary-button" type="button">概括当前页</button>
+      </section>
+
+      <section class="memory-section">
+        <div class="section-head">
+          <span>记忆库</span>
+          <small>Local vault</small>
+        </div>
+        <div id="memoryList" class="memory-list"></div>
+        <p id="emptyState" class="empty-state" hidden>还没有记忆。打开 Gemini 对话后，点击“概括当前页”生成第一段。</p>
+      </section>
+
+      <section class="control-panel">
+        <label class="toggle-row">
+          <input id="autoPrepend" type="checkbox">
+          <span class="switch" aria-hidden="true"></span>
+          <span>
+            <strong>发送前自动前置核心记忆</strong>
+            <small>每轮发送时自动插入已选择记忆。</small>
+          </span>
+        </label>
+
+        <label class="toggle-row">
+          <input id="includeFullText" type="checkbox">
+          <span class="switch" aria-hidden="true"></span>
+          <span>
+            <strong>包含详细记忆</strong>
+            <small>只在追细节时开启，平时建议关闭。</small>
+          </span>
+        </label>
+      </section>
+
+      <footer class="status-bar">
+        <span class="pulse" aria-hidden="true"></span>
+        <div id="status" class="status" role="status" aria-live="polite">就绪</div>
+      </footer>
+    </main>
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
